@@ -1,0 +1,34 @@
+package com.example.demo.service;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import com.example.demo.repository.UserRepository;
+import com.example.demo.model.User;
+import com.example.demo.dto.UserDTO;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+private  final  UserRepository userRepository ;
+public UserDTO createUser(UserDTO dto){
+    User user = new User();
+    user.setUsername(dto.getUsername());
+    user.setEmail(dto.getEmail());
+
+    User savedUser = userRepository.save(user);
+
+    return new UserDTO(savedUser.getUsername(),savedUser.getEmail());
+}
+
+public List<UserDTO> getAllUsers(){
+    List <User>users = userRepository.findAll();
+    return users.stream().map(
+            user ->new UserDTO(
+               user.getUsername(),user.getEmail()
+            )
+    ).toList();
+
+}
+
+}
