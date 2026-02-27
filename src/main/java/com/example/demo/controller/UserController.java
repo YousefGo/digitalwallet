@@ -1,17 +1,21 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.UserDTO;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import com.example.demo.service.UserService;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 @RestController
 @RequestMapping("/users")
-@RequiredArgsConstructor
+@Validated
 public class UserController {
    private final UserService userService;
+   
+   public UserController(UserService userService) {
+      this.userService = userService;
+   }
 
     @GetMapping
     public List<UserDTO> getAllUsers(){
