@@ -11,5 +11,18 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  digitalwallet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: digitalwallet-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    depends_on:
+      - db
+    restart: unless-stopped
+
 volumes:
   postgres_data:
