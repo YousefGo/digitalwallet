@@ -23,8 +23,14 @@ public class UserController {
    }
 
     @PostMapping
-    public UserDTO createUser(@RequestBody @Valid UserDTO userDTO) {
+    public UserDTO createUser(@RequestBody @Valid UserDTO userDTO)
+    {
         return userService.createUser(userDTO);
     }
+
+   @GetMapping(params = "id")
+    public UserDTO getUserById(@RequestParam Long id ){
+      return userService.getUserById(id);
+   }
 
 }

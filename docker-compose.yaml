@@ -2,6 +2,9 @@ services:
   db:
     image: postgres:15
     container_name: wallet_postgres_db
+    profiles:
+      - dev
+      - prod
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: your_password
@@ -16,10 +19,12 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: digitalwallet-app
+    profiles:
+      - prod
     ports:
       - "8080:8080"
     environment:
-      - SPRING_PROFILES_ACTIVE=default
+      - SPRING_PROFILES_ACTIVE=prod
     depends_on:
       - db
     restart: unless-stopped

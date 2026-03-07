@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Size;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserDTO {
+  private long id ;
   @NotBlank(message= "Username is required")
   @Size(min=3 ,max=25 , message = "Username must be between 3 and 25 characters")
   private String username;

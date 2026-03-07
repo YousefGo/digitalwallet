@@ -19,7 +19,7 @@ public class WalletController {
 
     @GetMapping
     public List <WalletDTO> getAllWallet(){
-   return   walletService.getAllWallets();
+     return   walletService.getAllWallets();
     }
 
 }

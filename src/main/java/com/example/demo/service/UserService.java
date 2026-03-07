@@ -24,26 +24,45 @@ public UserDTO createUser(UserDTO dto){
     User user = new User();
     user.setUsername(dto.getUsername());
     user.setEmail(dto.getEmail());
-
     User savedUser = userRepository.save(user);
     walletService.createDafaultWallet(savedUser);
 
-
-
-
-    return new UserDTO(savedUser.getUsername(), savedUser.getEmail());
+    return new UserDTO(savedUser.getId(),  savedUser.getUsername(), savedUser.getEmail());
 }
 
 public List<UserDTO> getAllUsers(){
     List <User>users = userRepository.findAll();
     return users.stream().map(
             user ->new UserDTO(
-             user.getUsername(),user.getEmail()
+           user.getId() , user.getUsername(),user.getEmail()
             )
     ).toList();
+}
+public UserDTO getUserById(Long id ){
+    User user = userRepository.findById(id).orElseThrow(
+            ()->new RuntimeException("user not found")
+    );
+    return new UserDTO(
+            user.getId() , user.getUsername() , user.getEmail()
+    );
+}
+public UserDTO updateUser(Long id  , UserDTO dto){
+    User user = userRepository.findById(id).orElseThrow(
+            ()-> new RuntimeException("user not found ")
+    );
+    user.setUsername(dto.getUsername());
+    user.setEmail(dto.getEmail());
+    User savedUser = userRepository.save(user);
 
+    return  new UserDTO(savedUser.getId(),savedUser.getUsername(),savedUser.getEmail());
 }
 
+public void deleteUserById(Long id ){
+    User user = userRepository.findById(id).orElseThrow(
+             ()->   new RuntimeException("user not found")
+    );
+    userRepository.deleteById(id);
+}
 
 
 }
